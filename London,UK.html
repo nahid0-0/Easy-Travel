@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Selling - London</title>
+    <link rel="stylesheet" href="london-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <section class="top-selling-section">
+        <div class="section-header">
+            <h2>Top Selling</h2>
+            <h3>We Offer Best Services</h3>
+        </div>
+        
+        <div class="destination-card london-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="London, UK">
+                <div class="price-tag">TK5,42k</div>
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            
+            <div class="card-content">
+                <h4>London, UK</h4>
+                <p class="description">Explore the iconic landmarks of London including Big Ben, London Eye, and Buckingham Palace with our exclusive packages.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>20+ Locations</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-utensils"></i>
+                        <span>Free Dinner</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>VIP Access</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="details-btn">View Details</button>
+                    <button class="book-now-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <!-- Hidden details section -->
+            <div class="details-section" id="londonDetails">
+                <h5>Package Includes:</h5>
+                <ul>
+                    <li>3 nights accommodation in 4-star hotel</li>
+                    <li>Hop-on Hop-off bus tour</li>
+                    <li>Thames River cruise</li>
+                    <li>Guided tour of Tower of London</li>
+                    <li>Airport transfers</li>
+                </ul>
+                <button class="close-details-btn" id="closeLondonDetails">Close</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Toggle wishlist button
+        const wishlistBtn = document.querySelector('.wishlist-btn');
+        wishlistBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (this.classList.contains('active')) {
+                icon.classList.replace('far', 'fas');
+                alert('Added London to your wishlist!');
+            } else {
+                icon.classList.replace('fas', 'far');
+            }
+        });
+
+        // Show/hide details
+        const detailsBtn = document.querySelector('.details-btn');
+        const detailsSection = document.getElementById('londonDetails');
+        const closeDetailsBtn = document.getElementById('closeLondonDetails');
+        
+        detailsBtn.addEventListener('click', function() {
+            detailsSection.style.display = 'block';
+        });
+        
+        closeDetailsBtn.addEventListener('click', function() {
+            detailsSection.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

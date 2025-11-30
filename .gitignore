@@ -1,0 +1,33 @@
+# Composer dependencies
+/vendor/
+
+# Environment configuration (NEVER commit!)
+.env
+.env.*
+*.env
+.env.local
+.env.backup
+.env.old.backup
+config.local.php
+
+# Log files
+/logs/
+*.log
+
+# User uploads
+/uploads/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*~

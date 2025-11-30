@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Travel - Top Selling: Rome</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <section class="top-selling-section">
+        <div class="section-header">
+            <h2 class="section-subtitle">Top Selling</h2>
+            <h1 class="section-title">We Offer Best Services</h1>
+        </div>
+        
+        <div class="destination-cards">
+            <!-- Rome, Italy Card -->
+            <div class="destination-card rome-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Rome, Italy">
+                    <div class="price-tag">TK5,42k</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="destination-name">Rome, Italy</h3>
+                    <p class="destination-description">Explore the Eternal City with its ancient ruins, vibrant piazzas, and world-class cuisine. Our packages include skip-the-line access to major attractions.</p>
+                    
+                    <div class="destination-features">
+                        <div class="feature">
+                            <i class="fas fa-archway"></i>
+                            <span>Colosseum Tour</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Tasting</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-hotel"></i>
+                            <span>4-Star Hotels</span>
+                        </div>
+                    </div>
+                    
+                    <button class="book-now-btn">Book Now</button>
+                    <button class="details-btn" id="romeDetailsBtn">View Details</button>
+                </div>
+                
+                <!-- Hidden details section -->
+                <div class="destination-details" id="romeDetails">
+                    <h4>Package Includes:</h4>
+                    <ul>
+                        <li>3 nights accommodation in central Rome</li>
+                        <li>Guided tours of Colosseum, Vatican, and Forum</li>
+                        <li>Traditional Roman dinner experience</li>
+                        <li>Transportation pass for city travel</li>
+                        <li>24/7 customer support</li>
+                    </ul>
+                    <button class="close-details-btn" id="closeRomeDetails">Close</button>
+                </div>
+            </div>
+            
+            <!-- Other destination cards would go here -->
+        </div>
+    </section>
+
+    <script>
+        // Toggle Rome details visibility
+        document.getElementById('romeDetailsBtn').addEventListener('click', function() {
+            document.getElementById('romeDetails').style.display = 'block';
+        });
+
+        document.getElementById('closeRomeDetails').addEventListener('click', function() {
+            document.getElementById('romeDetails').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

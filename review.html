@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Reviews - Easy Travel</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .review-page {
+      margin: 0;
+      font-family: "Poppins", "Rubik", system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .review-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .review-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .review-header h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .review-header p {
+      font-size: 1.1rem;
+      color: #7f8c8d;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .review-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      min-width: 150px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .review-content {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    /* Reviews List */
+    .reviews-list {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .reviews-list h2 {
+      color: #2c3e50;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-item {
+      border-bottom: 1px solid #ecf0f1;
+      padding: 25px 0;
+      transition: all 0.3s ease;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    .review-item:hover {
+      background-color: #f8f9fa;
+      margin: 0 -15px;
+      padding: 25px 15px;
+      border-radius: 10px;
+    }
+
+    .review-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .reviewer-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .reviewer-details h4 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 1.1rem;
+    }
+
+    .reviewer-details .location {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin: 2px 0;
+    }
+
+    .rating {
+      display: flex;
+      gap: 2px;
+    }
+
+    .star {
+      color: #f39c12;
+      font-size: 1.1rem;
+    }
+
+    .star.empty {
+      color: #ddd;
+    }
+
+    .review-text {
+      color: #34495e;
+      line-height: 1.6;
+      margin: 15px 0;
+      font-style: italic;
+    }
+
+    .review-date {
+      color: #95a5a6;
+      font-size: 0.85rem;
+    }
+
+    /* Review Form */
+    .review-form-container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .review-form-container h2 {
+      color: #2c3e50;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ecf0f1;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Star Rating Input */
+    .star-rating {
+      display: flex;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .star-input {
+      font-size: 1.5rem;
+      color: #ddd;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .star-input:hover,
+    .star-input.active {
+      color: #f39c12;
+      transform: scale(1.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Filter and Sort */
+    .review-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border: 2px solid #ecf0f1;
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: #667eea;
+      background: #667eea;
+      color: white;
+    }
+
+    .sort-select {
+      padding: 8px 12px;
+      border: 2px solid #ecf0f1;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+    }
+
+    /* Success Message */
+    .success-message {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .review-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .review-form-container {
+        position: static;
+      }
+
+      .review-header h1 {
+        font-size: 2rem;
+      }
+
+      .review-stats {
+        gap: 20px;
+      }
+
+      .stat-item {
+        min-width: 120px;
+        padding: 15px;
+      }
+
+      .review-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body class="review-page">
+  <div class="review-container">
+    <!-- Header -->
+    <div class="review-header">
+      <h1><i class="fas fa-star"></i> Customer Reviews</h1>
+      <p>Read what our travelers say about their amazing experiences with Easy Travel</p>
+      
+      <!-- Statistics -->
+      <div class="review-stats">
+        <div class="stat-item">
+          <div class="stat-number" id="totalReviews">156</div>
+          <div class="stat-label">Total Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="averageRating">4.8</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="review-content">
+      <!-- Reviews List -->
+      <div class="reviews-list">
+        <div class="review-controls">
+          <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all">All Reviews</button>
+            <button class="filter-btn" data-filter="5">5 Stars</button>
+            <button class="filter-btn" data-filter="4">4 Stars</button>
+            <button class="filter-btn" data-filter="3">3 Stars</button>
+          </div>
+          <select class="sort-select" id="sortSelect">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="highest">Highest Rating</option>
+            <option value="lowest">Lowest Rating</option>
+          </select>
+        </div>
+
+        <h2><i class="fas fa-comments"></i> Customer Reviews</h2>
+        
+        <div id="reviewsList">
+          <!-- Reviews will be dynamically loaded here -->
+        </div>
+      </div>
+
+      <!-- Review Form -->
+      <div class="review-form-container">
+        <h2><i class="fas fa-pen"></i> Write a Review</h2>
+        
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i>
+          <span>Thank you! Your review has been submitted successfully.</span>
+        </div>
+
+        <form id="reviewForm">
+          <div class="form-group">
+            <label for="reviewerName">Your Name *</label>
+            <input type="text" id="reviewerName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewerLocation">Location</label>
+            <input type="text" id="reviewerLocation" placeholder="City, Country">
+          </div>
+
+          <div class="form-group">
+            <label for="reviewerEmail">Email (Private) *</label>
+            <input type="email" id="reviewerEmail" required>
+          </div>
+
+          <div class="form-group">
+            <label>Rating *</label>
+            <div class="star-rating" id="starRating">
+              <i class="fas fa-star star-input" data-rating="1"></i>
+              <i class="fas fa-star star-input" data-rating="2"></i>
+              <i class="fas fa-star star-input" data-rating="3"></i>
+              <i class="fas fa-star star-input" data-rating="4"></i>
+              <i class="fas fa-star star-input" data-rating="5"></i>
+            </div>
+            <input type="hidden" id="selectedRating" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewText">Your Review *</label>
+            <textarea id="reviewText" placeholder="Tell us about your experience with Easy Travel..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i>
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Review data and functionality
+    let reviews = [
+      {
+        id: 1,
+        name: "Sarah Johnson",
+        location: "London, UK",
+        rating: 5,
+        text: "Absolutely amazing experience! Easy Travel made our honeymoon trip to Greece unforgettable. The booking process was seamless and the customer service was exceptional.",
+        date: new Date('2024-01-15'),
+        avatar: "SJ"
+      },
+      {
+        id: 2,
+        name: "Mohammed Ali",
+        location: "Dubai, UAE",
+        rating: 5,
+        text: "Best travel agency I've ever used! They handled everything from visa processing to hotel bookings for our family trip to Turkey. Highly recommended!",
+        date: new Date('2024-01-10'),
+        avatar: "MA"
+      },
+      {
+        id: 3,
+        name: "James Wilson",
+        location: "New York, USA",
+        rating: 4,
+        text: "Great service and competitive prices. The team was very helpful in planning our European tour. The only minor issue was a slight delay in confirmation.",
+        date: new Date('2024-01-08'),
+        avatar: "JW"
+      },
+      {
+        id: 4,
+        name: "Priya Sharma",
+        location: "Mumbai, India",
+        rating: 5,
+        text: "Exceptional service! They made our dream vacation to Maldives come true. Every detail was perfectly arranged and the support was available 24/7.",
+        date: new Date('2024-01-05'),
+        avatar: "PS"
+      },
+      {
+        id: 5,
+        name: "David Brown",
+        location: "Sydney, Australia",
+        rating: 4,
+        text: "Very professional and reliable. Used their service for a business trip to Singapore and everything went smoothly. Will definitely use again.",
+        date: new Date('2024-01-02'),
+        avatar: "DB"
+      }
+    ];
+
+    let currentFilter = 'all';
+    let currentSort = 'newest';
+    let selectedRating = 0;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      displayReviews();
+      setupEventListeners();
+      updateStats();
+    });
+
+    function setupEventListeners() {
+      // Star rating functionality
+      const starInputs = document.querySelectorAll('.star-input');
+      starInputs.forEach(star => {
+        star.addEventListener('click', function() {
+          selectedRating = parseInt(this.dataset.rating);
+          document.getElementById('selectedRating').value = selectedRating;
+          updateStarDisplay();
+        });
+
+        star.addEventListener('mouseenter', function() {
+          const hoverRating = parseInt(this.dataset.rating);
+          highlightStars(hoverRating);
+        });
+      });
+
+      // Reset stars on mouse leave
+      document.getElementById('starRating').addEventListener('mouseleave', function() {
+        updateStarDisplay();
+      });
+
+      // Form submission
+      document.getElementById('reviewForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitReview();
+      });
+
+      // Filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentFilter = this.dataset.filter;
+          displayReviews();
+        });
+      });
+
+      // Sort dropdown
+      document.getElementById('sortSelect').addEventListener('change', function() {
+        currentSort = this.value;
+        displayReviews();
+      });
+    }
+
+    function updateStarDisplay() {
+      const starInputs = document.querySelectorAll('.star-input');
+      starInputs.forEach((star, index) => {
+        if (index < selectedRating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    function highlightStars(rating) {
+      const starInputs = document.querySelectorAll('.star-input');
+      starInputs.forEach((star, index) => {
+        if (index < rating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    function displayReviews() {
+      let filteredReviews = [...reviews];
+
+      // Filter by rating
+      if (currentFilter !== 'all') {
+        filteredReviews = filteredReviews.filter(review => review.rating == currentFilter);
+      }
+
+      // Sort reviews
+      filteredReviews.sort((a, b) => {
+        switch (currentSort) {
+          case 'newest':
+            return b.date - a.date;
+          case 'oldest':
+            return a.date - b.date;
+          case 'highest':
+            return b.rating - a.rating;
+          case 'lowest':
+            return a.rating - b.rating;
+          default:
+            return 0;
+        }
+      });
+
+      const reviewsList = document.getElementById('reviewsList');
+      reviewsList.innerHTML = '';
+
+      filteredReviews.forEach(review => {
+        const reviewElement = createReviewElement(review);
+        reviewsList.appendChild(reviewElement);
+      });
+    }
+
+    function createReviewElement(review) {
+      const reviewDiv = document.createElement('div');
+      reviewDiv.className = 'review-item';
+      
+      const starsHtml = generateStarsHtml(review.rating);
+      
+      reviewDiv.innerHTML = `
+        <div class="review-header-info">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">${review.avatar}</div>
+            <div class="reviewer-details">
+              <h4>${review.name}</h4>
+              <div class="location"><i class="fas fa-map-marker-alt"></i> ${review.location}</div>
+            </div>
+          </div>
+          <div class="rating">${starsHtml}</div>
+        </div>
+        <div class="review-text">"${review.text}"</div>
+        <div class="review-date">${formatDate(review.date)}</div>
+      `;
+      
+      return reviewDiv;
+    }
+
+    function generateStarsHtml(rating) {
+      let starsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+          starsHtml += '<i class="fas fa-star star"></i>';
+        } else {
+          starsHtml += '<i class="fas fa-star star empty"></i>';
+        }
+      }
+      return starsHtml;
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+    }
+
+    function submitReview() {
+      const form = document.getElementById('reviewForm');
+      const submitBtn = form.querySelector('.submit-btn');
+      
+      // Show loading state
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+      submitBtn.disabled = true;
+
+      // Get form data
+      const name = document.getElementById('reviewerName').value;
+      const location = document.getElementById('reviewerLocation').value || 'Unknown';
+      const email = document.getElementById('reviewerEmail').value;
+      const rating = selectedRating;
+      const text = document.getElementById('reviewText').value;
+
+      // Create new review object
+      const newReview = {
+        id: reviews.length + 1,
+        name: name,
+        location: location,
+        rating: rating,
+        text: text,
+        date: new Date(),
+        avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
+      };
+
+      // Simulate API call
+      setTimeout(() => {
+        // Add review to array
+        reviews.unshift(newReview);
+        
+        // Update display
+        displayReviews();
+        updateStats();
+        
+        // Show success message
+        const successMessage = document.getElementById('successMessage');
+        successMessage.style.display = 'flex';
+        
+        // Reset form
+        form.reset();
+        selectedRating = 0;
+        updateStarDisplay();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+        
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Scroll to top of reviews
+        document.querySelector('.reviews-list').scrollIntoView({ behavior: 'smooth' });
+      }, 1500);
+    }
+
+    function updateStats() {
+      const totalReviews = reviews.length;
+      const averageRating = (reviews.reduce((sum, review) => sum + review.rating, 0) / totalReviews).toFixed(1);
+      
+      document.getElementById('totalReviews').textContent = totalReviews;
+      document.getElementById('averageRating').textContent = averageRating;
+    }
+  </script>
+</body>
+</html> 

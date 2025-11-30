@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Travel - Local Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <section class="local-events-section">
+        <div class="events-container">
+            <div class="events-card">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3 class="card-title">Local Events</h3>
+                <p class="card-description">Discover exciting local events and festivals happening during your stay.</p>
+                <button class="events-button" id="showEventsBtn">Explore Events</button>
+                
+                <!-- Hidden events content that will appear when clicked -->
+                <div class="events-content" id="eventsContent">
+                    <div class="event-item">
+                        <i class="fas fa-music event-icon"></i>
+                        <h4>Jazz Festival</h4>
+                        <p>July 15-17 | City Park</p>
+                        <span class="event-price">Free Entry</span>
+                    </div>
+                    <div class="event-item">
+                        <i class="fas fa-utensils event-icon"></i>
+                        <h4>Food Fair</h4>
+                        <p>July 20 | Downtown Square</p>
+                        <span class="event-price">$5 Entry</span>
+                    </div>
+                    <div class="event-item">
+                        <i class="fas fa-theater-masks event-icon"></i>
+                        <h4>Cultural Show</h4>
+                        <p>July 25 | Civic Center</p>
+                        <span class="event-price">$15-25</span>
+                    </div>
+                    <button class="close-btn" id="closeEventsBtn">Close</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('showEventsBtn').addEventListener('click', function() {
+            document.getElementById('eventsContent').style.display = 'block';
+            this.style.display = 'none';
+        });
+
+        document.getElementById('closeEventsBtn').addEventListener('click', function() {
+            document.getElementById('eventsContent').style.display = 'none';
+            document.getElementById('showEventsBtn').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

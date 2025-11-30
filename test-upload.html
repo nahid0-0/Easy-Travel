@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .upload-form {
+            margin: 20px 0;
+        }
+        .preview {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Image Upload Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Test Image Upload</h2>
+        <p>This page tests the image upload functionality without requiring admin login.</p>
+        
+        <div class="upload-form">
+            <input type="file" id="testFile" accept="image/*">
+            <button onclick="testUpload()">Upload Test Image</button>
+        </div>
+        
+        <div id="result"></div>
+        
+        <div class="preview" id="preview">
+            <span style="color: #999;">Preview will appear here</span>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Upload Directory Info</h2>
+        <ul>
+            <li><strong>Upload Path:</strong> /uploads/tours/</li>
+            <li><strong>Max Size:</strong> 5MB</li>
+            <li><strong>Allowed Types:</strong> JPG, PNG, WebP</li>
+            <li><strong>Filename Format:</strong> tour-[timestamp]-[random].[ext]</li>
+        </ul>
+    </div>
+
+    <script>
+        function testUpload() {
+            const fileInput = document.getElementById('testFile');
+            const file = fileInput.files[0];
+            const resultDiv = document.getElementById('result');
+            
+            if (!file) {
+                resultDiv.innerHTML = '<div class="result error">Please select a file first!</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="result">Uploading...</div>';
+            
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            fetch('admin/upload-image.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            ✅ Upload successful!<br>
+                            <strong>Path:</strong> ${data.path}<br>
+                            <strong>URL:</strong> ${data.url}
+                        </div>
+                    `;
+                    
+                    // Show preview
+                    const preview = document.getElementById('preview');
+                    preview.innerHTML = '<img src="' + data.url + '" alt="Uploaded">';
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">❌ ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                resultDiv.innerHTML = `<div class="result error">❌ Error: ${error}</div>`;
+            });
+        }
+    </script>
+</body>
+</html>

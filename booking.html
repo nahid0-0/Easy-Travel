@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Your Trip - TravelNow</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="booking-body">
+  <div class="booking-container">
+    <div class="booking-header">
+      <h2><i class="fas fa-plane"></i> Book Your Dream Trip</h2>
+      <p>Fill out the form below to start your adventure</p>
+    </div>
+
+    <form>
+      <div class="booking-form-grid">
+        <div class="booking-form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="booking-form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="booking-form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required />
+        </div>
+
+        <div class="booking-form-group">
+          <label for="travelers">Number of Travelers *</label>
+          <input type="number" id="travelers" min="1" max="10" placeholder="How many people?" required />
+        </div>
+
+        <div class="booking-form-group">
+          <label for="destination">Destination *</label>
+          <select id="destination" required>
+            <option value="">Choose your destination</option>
+            <option value="maldives">Maldives - Paradise Islands</option>
+            <option value="bangkok">Bangkok - City of Angels</option>
+            <option value="istanbul">Istanbul - Crossroads of Cultures</option>
+            <option value="coxs-bazar">Cox's Bazar - Longest Beach</option>
+            <option value="paris">Paris - City of Light</option>
+            <option value="tokyo">Tokyo - Modern Metropolis</option>
+            <option value="dubai">Dubai - Desert Oasis</option>
+            <option value="london">London - Historic Capital</option>
+            <option value="rome">Rome - Eternal City</option>
+          </select>
+        </div>
+
+        <div class="booking-form-group">
+          <label for="departureDate">Departure Date *</label>
+          <input type="date" id="departureDate" required />
+        </div>
+
+        <div class="booking-form-group">
+          <label for="returnDate">Return Date *</label>
+          <input type="date" id="returnDate" required />
+        </div>
+
+        <div class="booking-form-group">
+          <label for="budget">Budget Range</label>
+          <select id="budget">
+            <option value="">Select budget range</option>
+            <option value="economy">Economy ($500 - $1500)</option>
+            <option value="standard">Standard ($1500 - $3000)</option>
+            <option value="premium">Premium ($3000 - $5000)</option>
+            <option value="luxury">Luxury ($5000+)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="travel-type">
+        <input type="radio" id="leisure" name="travelType" value="leisure" checked>
+        <label for="leisure"><i class="fas fa-umbrella-beach"></i> Leisure</label>
+        
+        <input type="radio" id="business" name="travelType" value="business">
+        <label for="business"><i class="fas fa-briefcase"></i> Business</label>
+        
+        <input type="radio" id="adventure" name="travelType" value="adventure">
+        <label for="adventure"><i class="fas fa-mountain"></i> Adventure</label>
+        
+        <input type="radio" id="romantic" name="travelType" value="romantic">
+        <label for="romantic"><i class="fas fa-heart"></i> Romantic</label>
+      </div>
+
+      <div class="booking-form-group full-width">
+        <label for="specialRequests">Special Requests</label>
+        <textarea id="specialRequests" placeholder="Any special requirements or preferences? (Optional)"></textarea>
+      </div>
+
+      <div class="price-summary">
+        <h3><i class="fas fa-calculator"></i> Estimated Price Summary</h3>
+        <div class="price-item">
+          <span>Base Package</span>
+          <span>$1,200</span>
+        </div>
+        <div class="price-item">
+          <span>Flights</span>
+          <span>$800</span>
+        </div>
+        <div class="price-item">
+          <span>Accommodation</span>
+          <span>$400</span>
+        </div>
+        <div class="price-item">
+          <span>Taxes & Fees</span>
+          <span>$150</span>
+        </div>
+        <div class="price-item price-total">
+          <span>Total Estimated Cost</span>
+          <span>$2,550</span>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-paper-plane"></i> Confirm Booking
+      </button>
+
+      <div class="form-footer">
+        <p>By clicking "Confirm Booking", you agree to our <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Set minimum date for departure and return
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('departureDate').min = today;
+    document.getElementById('returnDate').min = today;
+
+    // Update return date minimum when departure date changes
+    document.getElementById('departureDate').addEventListener('change', function() {
+      document.getElementById('returnDate').min = this.value;
+    });
+
+    // Form submission handling
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your booking request! We will contact you soon to confirm your trip details.');
+    });
+  </script>
+</body>
+</html>

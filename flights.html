@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Flights - Easy Travel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="flights-header">
+        <div class="container">
+            <h1>Best Flight Deals</h1>
+            <p>Find and book the perfect flight for your next adventure</p>
+        </div>
+    </header>
+
+    <section class="flight-search">
+        <div class="container">
+            <div class="search-box">
+                <form>
+                    <div class="form-group">
+                        <label for="from"><i class="fas fa-plane-departure"></i> From</label>
+                        <select id="from" name="from">
+                            <option value="">Select Departure City/Airport</option>
+                            <option value="JFK">New York (JFK)</option>
+                            <option value="LHR">London (Heathrow)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="CDG">Paris (CDG)</option>
+                            <option value="LAX">Los Angeles (LAX)</option>
+                            <option value="HND">Tokyo (Haneda)</option>
+                            <option value="MORE">More</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="to"><i class="fas fa-plane-arrival"></i> To</label>
+                        <select id="to" name="to">
+                            <option value="">Select Arrival City/Airport</option>
+                            <option value="JFK">New York (JFK)</option>
+                            <option value="LHR">London (Heathrow)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="CDG">Paris (CDG)</option>
+                            <option value="LAX">Los Angeles (LAX)</option>
+                            <option value="HND">Tokyo (Haneda)</option>
+                            <option value="MORE">More</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="departure"><i class="far fa-calendar-alt"></i> Departure</label>
+                        <input type="date" id="departure">
+                    </div>
+                    <div class="form-group">
+                        <label for="return"><i class="far fa-calendar-alt"></i> Return (Optional)</label>
+                        <input type="date" id="return">
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers"><i class="fas fa-user-friends"></i> Passengers</label>
+                        <select id="passengers">
+                            <option value="1">1 Adult</option>
+                            <option value="2">2 Adults</option>
+                            <option value="3">3 Adults</option>
+                            <option value="4">4 Adults</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="search-btn">Search Flights</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-flights">
+        <div class="container">
+            <h2>Featured Flight Deals</h2>
+            <div class="flight-grid">
+                <div class="flight-card">
+                    <div class="flight-image" style="background-image: url('images/flight-dubai.jpeg');">
+                        <div class="price">$599</div>
+                    </div>
+                    <div class="flight-details">
+                        <h3>New York to Dubai</h3>
+                        <div class="flight-info">
+                            <span><i class="fas fa-plane"></i> Emirates</span>
+                            <span><i class="far fa-clock"></i> 12h 30m</span>
+                        </div>
+                        <p>Non-stop flight with premium economy options available</p>
+                        <a href="#" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="flight-card">
+                    <div class="flight-image" style="background-image: url('images/flight-paris.jpeg');">
+                        <div class="price">$429</div>
+                    </div>
+                    <div class="flight-details">
+                        <h3>London to Paris</h3>
+                        <div class="flight-info">
+                            <span><i class="fas fa-plane"></i> Air France</span>
+                            <span><i class="far fa-clock"></i> 1h 15m</span>
+                        </div>
+                        <p>Multiple daily flights with flexible booking options</p>
+                        <a href="#" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="flight-card">
+                    <div class="flight-image" style="background-image: url('images/flight-tokyo.jpeg');">
+                        <div class="price">$899</div>
+                    </div>
+                    <div class="flight-details">
+                        <h3>Los Angeles to Tokyo</h3>
+                        <div class="flight-info">
+                            <span><i class="fas fa-plane"></i> ANA</span>
+                            <span><i class="far fa-clock"></i> 11h 45m</span>
+                        </div>
+                        <p>Direct flight with excellent in-flight services</p>
+                        <a href="#" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-us">
+        <div class="container">
+            <h2>Why Choose Easy Travel for Flights?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-percentage"></i>
+                    <h3>Best Price Guarantee</h3>
+                    <p>We guarantee the best prices for your flights or we'll match the difference.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our travel experts are available round the clock to assist you.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Flexible Bookings</h3>
+                    <p>Change or cancel your flights with our flexible booking options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="flights-footer">
+        <div class="container">
+            <p>&copy; 2025 Easy Travel. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Travel - Customization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <section class="customization-section">
+        <div class="customization-container">
+            <div class="customization-card">
+                <div class="card-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3 class="card-title">Customization</h3>
+                <p class="card-description">Tailor your travel experience exactly how you want it with our personalized options.</p>
+                <button class="customization-button" id="showOptionsBtn">Customize Now</button>
+                
+                <!-- Hidden customization options -->
+                <div class="customization-options" id="customizationOptions">
+                    <div class="option-group">
+                        <h4><i class="fas fa-hotel option-icon"></i> Accommodation Style</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn active">Luxury</button>
+                            <button class="option-btn">Boutique</button>
+                            <button class="option-btn">Budget</button>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h4><i class="fas fa-utensils option-icon"></i> Dining Preferences</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn">Local Cuisine</button>
+                            <button class="option-btn active">International</button>
+                            <button class="option-btn">Vegetarian</button>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h4><i class="fas fa-running option-icon"></i> Activity Level</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn">Relaxed</button>
+                            <button class="option-btn active">Moderate</button>
+                            <button class="option-btn">Adventurous</button>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="save-btn">Save Preferences</button>
+                        <button class="close-btn" id="closeOptionsBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Toggle customization options
+        document.getElementById('showOptionsBtn').addEventListener('click', function() {
+            document.getElementById('customizationOptions').style.display = 'block';
+            this.style.display = 'none';
+        });
+
+        document.getElementById('closeOptionsBtn').addEventListener('click', function() {
+            document.getElementById('customizationOptions').style.display = 'none';
+            document.getElementById('showOptionsBtn').style.display = 'block';
+        });
+
+        // Option selection functionality
+        const optionButtons = document.querySelectorAll('.option-btn');
+        optionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons in this group
+                this.parentElement.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                // Add active class to clicked button
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

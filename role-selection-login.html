@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Role - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card role-selection-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-plane-departure"></i>
+                    <h1>Easy Travel</h1>
+                </div>
+                <h2>Select Login Type</h2>
+                <p>Choose how you want to log in</p>
+            </div>
+
+            <div class="role-options">
+                <a href="login.html?role=customer" class="role-card customer-role">
+                    <div class="role-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Log in as Customer</h3>
+                    <p>Book flights, manage trips, and explore destinations</p>
+                    <div class="role-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="login.html?role=admin" class="role-card admin-role">
+                    <div class="role-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Log in as Admin</h3>
+                    <p>Manage bookings, users, and system settings</p>
+                    <div class="role-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="role-selection-signup.html" class="auth-link">Create Account</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Easy Travel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <i class="fas fa-plane-departure"></i>
+          <h1>Easy Travel</h1>
+        </div>
+        <h2 id="roleTitle">Create Your Account</h2>
+        <p id="roleSubtitle">Join thousands of travelers exploring the world</p>
+      </div>
+
+      <form id="signupForm" class="auth-form" method="POST">
+        <input type="hidden" name="role" id="roleInput" value="customer">
+        <div class="form-group">
+          <div class="input-icon">
+            <i class="fas fa-user"></i>
+            <input  style="padding-left:40px" type="text" name="name" placeholder= " Full Name" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-icon">
+            <i class="fas fa-envelope"></i>
+            <input  style="padding-left:40px" type="email" name="email" placeholder= " Email Address" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-icon">
+            <i class="fas fa-phone"></i>
+            <input  style="padding-left:40px" type="tel" name="phone" placeholder= " Phone Number (Optional)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-icon">
+            <i class="fas fa-lock"></i>
+            <input  style="padding-left:40px" type="password" name="password" placeholder= " Password (min 6 characters)" required minlength="6" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms">
+            <label for="terms">I agree to the <a href="#" class="terms-link">Terms & Conditions</a></label>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn primary">
+          <i class="fas fa-user-plus"></i>
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a href="role-selection-login.html" class="auth-link">Sign In</a></p>
+      </div>
+
+      <div class="social-auth">
+        <div class="divider">
+          <span>or continue with</span>
+        </div>
+        <div class="social-buttons">
+          <button class="social-btn google">
+            <i class="fab fa-google"></i>
+            Google
+          </button>
+          <button class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+            Facebook
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Detect role from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const role = urlParams.get('role') || 'customer';
+    
+    // Set role in hidden input
+    document.getElementById('roleInput').value = role;
+    
+    // Update UI based on role
+    if (role === 'admin') {
+      document.getElementById('roleTitle').textContent = 'Create Admin Account';
+      document.getElementById('roleSubtitle').textContent = 'Set up your administrative access';
+    } else {
+      document.getElementById('roleTitle').textContent = 'Create Customer Account';
+      document.getElementById('roleSubtitle').textContent = 'Join thousands of travelers exploring the world';
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+
+      // Show loading state
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+      submitBtn.disabled = true;
+
+      // Submit to PHP backend
+      fetch('signup-process.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Show success message
+          showMessage('Account created successfully! Redirecting...', 'success');
+          
+          // Store user info in localStorage for client-side use
+          localStorage.setItem('user', JSON.stringify({
+            name: formData.get('name'),
+            email: formData.get('email'),
+            role: role
+          }));
+          
+          // Redirect to appropriate dashboard
+          setTimeout(() => {
+            if (role === 'admin') {
+              window.location.href = 'admin/home.php';
+            } else {
+              window.location.href = 'customer/home.php';
+            }
+          }, 1000);
+        } else {
+          // Show error message
+          showMessage(data.message || 'Signup failed. Please try again.', 'error');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      })
+      .catch(error => {
+        console.error('Signup error:', error);
+        showMessage('An error occurred. Please try again.', 'error');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      });
+    });
+
+    function showMessage(message, type) {
+      // Remove existing messages
+      const existingMessage = document.querySelector('.message');
+      if (existingMessage) {
+        existingMessage.remove();
+      }
+
+      // Create and show new message
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${type}`;
+      messageDiv.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+        ${message}
+      `;
+      
+      const form = document.getElementById('signupForm');
+      form.parentNode.insertBefore(messageDiv, form);
+      
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        messageDiv.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
