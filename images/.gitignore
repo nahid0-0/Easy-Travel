@@ -1,0 +1,8 @@
+config.production.php
+
+# Production config with secrets
+config.production.php
+
+# Debug files
+customer/debug-*.php
+db-test.php

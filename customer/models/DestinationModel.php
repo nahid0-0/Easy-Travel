@@ -4,14 +4,21 @@
  * Part of MVC Architecture
  */
 
+// Load configuration
+require_once __DIR__ . '/../../config.local.php';
+
 class DestinationModel {
     private $pdo;
-    private $host = 'localhost';
-    private $dbname = 'easy_travel';
-    private $username = 'root';
-    private $password = '';
+    private $host;
+    private $dbname;
+    private $username;
+    private $password;
     
     public function __construct() {
+        $this->host = DB_HOST;
+        $this->dbname = DB_NAME;
+        $this->username = DB_USER;
+        $this->password = DB_PASS;
         $this->connect();
     }
     

@@ -746,8 +746,8 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                         <div class="form-group">
                             <label for="status">Status <span class="required">*</span></label>
                             <select id="status" name="status" class="form-control" required>
+                                <option value="active" selected>✅ Active - Visible and bookable</option>
                                 <option value="draft">📝 Draft - Not visible to customers</option>
-                                <option value="active">✅ Active - Visible and bookable</option>
                                 <option value="inactive">⏸️ Inactive - Hidden from listing</option>
                             </select>
                         </div>

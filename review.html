@@ -368,11 +368,59 @@
         justify-content: center;
         flex-wrap: wrap;
       }
+
+      .review-container {
+        padding: 20px 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .review-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .stat-item {
+        min-width: 90px;
+        padding: 12px;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      input, select, textarea {
+        font-size: 16px; /* Prevent iOS zoom */
+      }
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
     }
   </style>
 </head>
 <body class="review-page">
   <div class="review-container">
+    <!-- Back Link -->
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
     <!-- Header -->
     <div class="review-header">
       <h1><i class="fas fa-star"></i> Customer Reviews</h1>
@@ -430,6 +478,16 @@
           <span>Thank you! Your review has been submitted successfully.</span>
         </div>
 
+        <div class="info-box" style="background: #e3f2fd; border-radius: 10px; padding: 20px; margin-bottom: 20px; text-align: center;">
+          <i class="fas fa-info-circle" style="font-size: 2rem; color: #667eea; margin-bottom: 10px; display: block;"></i>
+          <p style="margin: 0 0 15px 0; color: #2c3e50;">To submit a review that gets saved, please log in and visit your booked tour's details page.</p>
+          <a href="login.html" style="display: inline-block; padding: 10px 25px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 8px; font-weight: 500;">
+            <i class="fas fa-sign-in-alt"></i> Login to Review
+          </a>
+        </div>
+
+        <p style="text-align: center; color: #7f8c8d; font-size: 0.9rem; margin-bottom: 20px;">Or preview how reviews look:</p>
+
         <form id="reviewForm">
           <div class="form-group">
             <label for="reviewerName">Your Name *</label>
@@ -464,8 +522,8 @@
           </div>
 
           <button type="submit" class="submit-btn">
-            <i class="fas fa-paper-plane"></i>
-            Submit Review
+            <i class="fas fa-eye"></i>
+            Preview Review (Not Saved)
           </button>
         </form>
       </div>
@@ -686,26 +744,42 @@
       submitBtn.disabled = true;
 
       // Get form data
-      const name = document.getElementById('reviewerName').value;
-      const location = document.getElementById('reviewerLocation').value || 'Unknown';
-      const email = document.getElementById('reviewerEmail').value;
+      const name = document.getElementById('reviewerName').value.trim();
+      const location = document.getElementById('reviewerLocation').value.trim() || '';
+      const email = document.getElementById('reviewerEmail').value.trim();
       const rating = selectedRating;
-      const text = document.getElementById('reviewText').value;
+      const text = document.getElementById('reviewText').value.trim();
 
-      // Create new review object
+      // Validate
+      if (!name || !email || !rating || !text) {
+        alert('Please fill in all required fields and select a rating.');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      if (text.length < 10) {
+        alert('Please write a review with at least 10 characters.');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      // Create new review object for local display
       const newReview = {
         id: reviews.length + 1,
         name: name,
-        location: location,
+        location: location || 'Unknown',
         rating: rating,
         text: text,
         date: new Date(),
         avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
       };
 
-      // Simulate API call
+      // Simulate saving (reviews on public page are display only)
+      // For actual database storage, users should log in and review from tour details page
       setTimeout(() => {
-        // Add review to array
+        // Add review to local array for display
         reviews.unshift(newReview);
         
         // Update display
@@ -714,6 +788,7 @@
         
         // Show success message
         const successMessage = document.getElementById('successMessage');
+        successMessage.querySelector('span').textContent = 'Preview added! This is just a preview - to save your review permanently, please log in and submit from the tour details page.';
         successMessage.style.display = 'flex';
         
         // Reset form
@@ -721,10 +796,10 @@
         selectedRating = 0;
         updateStarDisplay();
         
-        // Hide success message after 5 seconds
+        // Hide success message after 7 seconds
         setTimeout(() => {
           successMessage.style.display = 'none';
-        }, 5000);
+        }, 7000);
         
         // Reset button
         submitBtn.innerHTML = originalText;
@@ -732,7 +807,7 @@
         
         // Scroll to top of reviews
         document.querySelector('.reviews-list').scrollIntoView({ behavior: 'smooth' });
-      }, 1500);
+      }, 1000);
     }
 
     function updateStats() {
@@ -744,4 +819,4 @@
     }
   </script>
 </body>
-</html> 
+</html>

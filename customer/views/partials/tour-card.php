@@ -8,6 +8,13 @@
 if (!isset($tour)) {
     return;
 }
+
+// Helper function for URL-safe base64 encode (if not already defined)
+if (!function_exists('base64url_encode')) {
+    function base64url_encode($data) {
+        return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+    }
+}
 ?>
 <div class="tour-card">
     <div class="tour-image">
@@ -43,10 +50,10 @@ if (!isset($tour)) {
                 <span>/person</span>
             </div>
             <div class="tour-actions">
-                <a href="tour-details.php?tour=<?php echo base64_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-view">
+                <a href="tour-details.php?tour=<?php echo base64url_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-view">
                     <i class="fas fa-eye"></i> View
                 </a>
-                <a href="book-tour.php?tour=<?php echo base64_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-book">
+                <a href="book-tour.php?tour=<?php echo base64url_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-book">
                     <i class="fas fa-bookmark"></i> Book
                 </a>
                 <button type="button" class="btn-review" onclick="openReviewModal(<?php echo $tour['id']; ?>, '<?php echo htmlspecialchars(addslashes($tour['title'])); ?>')">

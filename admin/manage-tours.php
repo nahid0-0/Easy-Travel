@@ -5,11 +5,14 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
-// Database configuration
-$host = 'localhost';
-$dbname = 'easy_travel';
-$username = 'root';
-$password = '';
+// Load configuration
+require_once __DIR__ . '/../config.local.php';
+
+// Database configuration from config file
+$host = DB_HOST;
+$dbname = DB_NAME;
+$username = DB_USER;
+$password = DB_PASS;
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
@@ -691,8 +694,93 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                 grid-template-columns: 1fr;
             }
             
-            .navbar ul {
+            .mobile-toggle {
+                display: block;
+            }
+
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            header img {
+                height: 35px;
+            }
+
+            .logo span {
                 display: none;
+            }
+
+            .navbar {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                display: none;
+                z-index: 999;
+            }
+
+            .navbar.active {
+                display: block;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .navbar li {
+                width: 100%;
+            }
+
+            .navbar li a {
+                display: block;
+                padding: 15px 20px;
+                border-bottom: 1px solid #eee;
+                font-size: 16px;
+            }
+
+            .navbar li:last-child a {
+                border-bottom: none;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .btn-add-tour {
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+            }
+        }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 20px;
+            }
+
+            .tour-card-title {
+                font-size: 16px;
+            }
+
+            input, select {
+                font-size: 16px; /* Prevent iOS zoom */
             }
         }
     </style>
@@ -706,6 +794,10 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             <span>Easy Travel</span>
             <span class="admin-badge">ADMIN</span>
         </a>
+        
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         
         <nav class="navbar">
             <ul>
@@ -910,6 +1002,28 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                 window.location.href = 'delete-tour.php?id=' + tourId;
             }
         }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navbar = document.querySelector('.navbar');
+            const toggle = document.querySelector('.mobile-toggle i');
+            navbar.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbar = document.querySelector('.navbar');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (navbar.classList.contains('active')) {
+                    navbar.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
+            });
+        });
     </script>
 </body>
 </html>

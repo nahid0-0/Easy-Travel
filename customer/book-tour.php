@@ -34,9 +34,27 @@ if (!$tourIdentifier) {
     exit;
 }
 
+// URL-decode the identifier first (handles %3D etc.)
+$tourIdentifier = rawurldecode($tourIdentifier);
+
+// Helper function for URL-safe base64 decode
+function base64url_decode($data) {
+    return base64_decode(strtr($data, '-_', '+/') . str_repeat('=', 3 - (3 + strlen($data)) % 4));
+}
+
 // Try to decode if it's base64 encoded, otherwise use as plain ID
 $tourId = null;
-if (preg_match('/^[a-zA-Z0-9+\/=]+$/', $tourIdentifier) && strlen($tourIdentifier) > 5) {
+
+// First try URL-safe base64 (no = padding, uses - and _ instead of + and /)
+if (preg_match('/^[a-zA-Z0-9_-]+$/', $tourIdentifier) && strlen($tourIdentifier) > 5) {
+    $decoded = base64url_decode($tourIdentifier);
+    if ($decoded !== false && preg_match('/^tour_(\d+)_et$/', $decoded, $matches)) {
+        $tourId = intval($matches[1]);
+    }
+}
+
+// Then try standard base64 (with = padding)
+if ($tourId === null && preg_match('/^[a-zA-Z0-9+\/=]+$/', $tourIdentifier) && strlen($tourIdentifier) > 5) {
     $decoded = base64_decode($tourIdentifier, true);
     if ($decoded !== false && preg_match('/^tour_(\d+)_et$/', $decoded, $matches)) {
         $tourId = intval($matches[1]);
@@ -59,8 +77,13 @@ if (!$tour) {
     exit;
 }
 
-// Generate encoded ID for secure URLs
-$encodedTourId = base64_encode("tour_{$tourId}_et");
+// Helper function for URL-safe base64 encode
+function base64url_encode($data) {
+    return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+}
+
+// Generate encoded ID for secure URLs (URL-safe)
+$encodedTourId = base64url_encode("tour_{$tourId}_et");
 
 // Calculate minimum date (tomorrow)
 $minDate = date('Y-m-d', strtotime('+1 day'));
@@ -419,12 +442,83 @@ $minDate = date('Y-m-d', strtotime('+1 day'));
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            header img {
+                height: 35px;
+            }
+
+            .back-btn {
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+
+            .booking-container {
+                padding: 15px;
+                gap: 20px;
+            }
+
+            .booking-form-section {
+                padding: 20px 15px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .traveller-input {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .booking-summary {
+                padding: 20px 15px;
+            }
+
+            .tour-title {
+                font-size: 16px;
+            }
+
+            .price-amount {
+                font-size: 24px;
+            }
+
+            .confirm-btn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+
+            .payment-methods {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-input, .form-select, textarea {
+                font-size: 16px; /* Prevent iOS zoom */
+                padding: 12px;
+            }
+
+            .counter-btn {
+                width: 35px;
+                height: 35px;
+            }
+
+            .counter-value {
+                font-size: 16px;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
         <img src="../images/logo photo .png" alt="Easy Travel Logo">
-        <a href="tour-details.php?id=<?php echo $tour['id']; ?>" class="back-btn">
+        <a href="tour-details.php?tour=<?php echo $encodedTourId; ?>" class="back-btn">
             <i class="fas fa-arrow-left"></i> Back to Tour
         </a>
     </header>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Help / FAQ - Easy Travel</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" crossorigin="anonymous" />
     <style>
         .faq-unique {
             background: #fffbe6;
@@ -14,6 +14,11 @@
             margin: 60px auto;
             padding: 40px 30px;
             box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        }
+        .faq-unique h1 {
+            text-align: center;
+            color: #181e4b;
+            margin-bottom: 20px;
         }
         .faq-unique .fa-question-circle {
             font-size: 48px;
@@ -29,16 +34,123 @@
             font-weight: bold;
             cursor: pointer;
             margin: 12px 0 4px 0;
-            padding: 10px;
+            padding: 15px;
             background: #fff3b0;
-            border-radius: 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+        .faq-q:hover {
+            background: #ffe680;
+        }
+        .faq-q::after {
+            content: '+';
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #666;
+        }
+        .faq-q.active::after {
+            content: '-';
         }
         .faq-a {
             display: none;
             margin: 0 0 12px 0;
-            padding: 10px 16px;
+            padding: 15px 18px;
             background: #fff9db;
-            border-radius: 8px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        
+        /* Mobile Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #212832;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .navbar {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                z-index: 1000;
+            }
+            
+            .navbar.active {
+                display: block;
+            }
+            
+            .navbar ul {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .navbar li {
+                display: block;
+            }
+            
+            .navbar li a {
+                display: block;
+                padding: 14px 18px;
+                border-radius: 10px;
+            }
+            
+            header {
+                padding: 10px 15px;
+                flex-wrap: wrap;
+            }
+            
+            header img {
+                width: 100px;
+            }
+            
+            .faq-unique {
+                margin: 30px 15px;
+                padding: 30px 20px;
+            }
+            
+            .faq-unique h1 {
+                font-size: 1.5rem;
+            }
+            
+            .faq-q {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            
+            .faq-a {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .faq-unique {
+                padding: 25px 15px;
+            }
+            
+            .faq-unique h1 {
+                font-size: 1.3rem;
+            }
+            
+            .faq-unique .fa-question-circle {
+                font-size: 36px;
+            }
         }
     </style>
     <script>
@@ -56,9 +168,12 @@
 <body>
     <header>
         <img src="images/logo photo .png" alt="Easy Travel Logo" width="170px">
-        <nav class="navbar">
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="navbar" id="navbar">
             <ul>
-                <li><a href="services.html">Services</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="destination.php">Destination</a></li>
                 <li><a href="review.html">Reviews</a></li>
                 <li><a href="login.html">Login</a></li>
@@ -127,5 +242,32 @@
     <div class="end-text">
         <p> All rights reserved@webiyor.com </p>
     </div>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navbar = document.getElementById('navbar');
+        
+        mobileToggle.addEventListener('click', function() {
+            navbar.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (navbar.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // FAQ accordion with active class
+        document.querySelectorAll('.faq-q').forEach(function(q) {
+            q.addEventListener('click', function() {
+                this.classList.toggle('active');
+                var answer = this.nextElementSibling;
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
 </body>
 </html> 

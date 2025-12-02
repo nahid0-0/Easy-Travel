@@ -5,11 +5,14 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
-// Database configuration
-$host = 'localhost';
-$dbname = 'easy_travel';
-$username = 'root';
-$password = '';
+// Load configuration
+require_once __DIR__ . '/../config.local.php';
+
+// Database configuration from config file
+$host = DB_HOST;
+$dbname = DB_NAME;
+$username = DB_USER;
+$password = DB_PASS;
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
@@ -687,14 +690,72 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
         footer a:hover {
             color: var(--primary-color);
         }
+        
+        /* Mobile Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 5px;
+        }
 
         /* Responsive */
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
         @media (max-width: 768px) {
             header {
                 padding: 0 15px;
+                height: 60px;
+            }
+            
+            .logo img {
+                height: 35px;
+            }
+            
+            .logo span:not(.admin-badge) {
+                display: none;
+            }
+            
+            .navbar {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                z-index: 999;
+            }
+            
+            .navbar.active {
+                display: block;
             }
             
             .navbar ul {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .navbar li a {
+                display: flex;
+                padding: 12px 15px;
+                border-radius: 8px;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .user-menu {
                 display: none;
             }
             
@@ -703,7 +764,7 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             }
             
             .page-header h1 {
-                font-size: 22px;
+                font-size: 20px;
             }
             
             .stat-card {
@@ -712,6 +773,35 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             
             .stat-info h3 {
                 font-size: 22px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stat-card {
+                padding: 15px;
+                gap: 12px;
+            }
+            
+            .stat-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .stat-info h3 {
+                font-size: 20px;
             }
         }
     </style>
@@ -726,7 +816,7 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             <span class="admin-badge">ADMIN</span>
         </a>
         
-        <nav class="navbar">
+        <nav class="navbar" id="navbar">
             <ul>
                 <li><a href="home.php" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
                 <li><a href="manage-tours.php"><i class="fas fa-map-marked-alt"></i> Tours</a></li>
@@ -734,6 +824,10 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                 <li><a href="manage-bookings.php"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
             </ul>
         </nav>
+        
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
         
         <div class="user-menu">
             <div class="user-trigger" onclick="toggleDropdown()">
@@ -940,6 +1034,24 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
     </footer>
 
     <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navbar = document.getElementById('navbar');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function() {
+                navbar.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (navbar.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
         function toggleDropdown() {
             const dropdown = document.getElementById('userDropdown');
             dropdown.classList.toggle('show');

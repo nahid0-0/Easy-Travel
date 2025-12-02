@@ -5,11 +5,14 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
-// Database configuration
-$host = 'localhost';
-$dbname = 'easy_travel';
-$username = 'root';
-$password = '';
+// Load configuration
+require_once __DIR__ . '/../config.local.php';
+
+// Database configuration from config file
+$host = DB_HOST;
+$dbname = DB_NAME;
+$username = DB_USER;
+$password = DB_PASS;
 
 $successMessage = '';
 $errorMessage = '';
@@ -25,8 +28,19 @@ try {
             $phone = trim($_POST['phone'] ?? '');
             
             if (!empty($name)) {
-                $stmt = $pdo->prepare("UPDATE users SET name = ?, phone = ? WHERE id = ?");
-                $stmt->execute([$name, $phone, $_SESSION['user']['id']]);
+                try {
+                    // Try with phone first
+                    $stmt = $pdo->prepare("UPDATE users SET name = ?, phone = ? WHERE id = ?");
+                    $stmt->execute([$name, $phone, $_SESSION['user']['id']]);
+                } catch (PDOException $e) {
+                    // If phone column doesn't exist, update without it
+                    if (strpos($e->getMessage(), 'phone') !== false) {
+                        $stmt = $pdo->prepare("UPDATE users SET name = ? WHERE id = ?");
+                        $stmt->execute([$name, $_SESSION['user']['id']]);
+                    } else {
+                        throw $e;
+                    }
+                }
                 $_SESSION['user']['name'] = $name;
                 $successMessage = 'Profile updated successfully!';
             }
@@ -114,6 +128,11 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+        
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
         }
         
         body {
@@ -314,11 +333,18 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             display: grid;
             grid-template-columns: 350px 1fr;
             gap: 25px;
+            max-width: 100%;
         }
 
         @media (max-width: 968px) {
             .profile-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-grid {
+                gap: 15px;
             }
         }
 
@@ -448,12 +474,16 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             background: var(--card-bg);
             border-radius: 20px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            overflow: hidden;
+            max-width: 100%;
         }
 
         .settings-tabs {
             display: flex;
             border-bottom: 1px solid #eee;
             padding: 0 25px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .settings-tab {
@@ -465,6 +495,7 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             border-bottom: 3px solid transparent;
             margin-bottom: -1px;
             transition: all 0.2s;
+            white-space: nowrap;
         }
 
         .settings-tab:hover {
@@ -612,6 +643,18 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             margin-top: 30px;
             padding-top: 25px;
             border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 480px) {
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         /* Activity Section */
@@ -734,13 +777,173 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             header {
                 padding: 0 15px;
             }
-            
-            .navbar ul {
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .logo span {
                 display: none;
+            }
+            
+            .navbar {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                display: none;
+                z-index: 999;
+            }
+
+            .navbar.active {
+                display: block;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .navbar li {
+                width: 100%;
+            }
+
+            .navbar li a {
+                display: block;
+                padding: 15px 20px;
+                border-bottom: 1px solid #eee;
+                font-size: 16px;
+            }
+
+            .navbar li:last-child a {
+                border-bottom: none;
             }
             
             .page-header h1 {
                 font-size: 22px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-cover {
+                height: 100px;
+            }
+            
+            .settings-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-menu {
+                display: none;
+            }
+        }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        @media (max-width: 480px) {
+            .profile-card .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 28px;
+            }
+
+            input, select {
+                font-size: 16px; /* Prevent iOS zoom */
+            }
+            
+            .main-content {
+                padding: 15px 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 20px;
+            }
+            
+            .page-header p {
+                font-size: 13px;
+            }
+            
+            .settings-tabs {
+                padding: 0 10px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .settings-tab {
+                padding: 14px 15px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+            
+            .settings-content {
+                padding: 20px 15px;
+            }
+            
+            .form-section-title {
+                font-size: 14px;
+            }
+            
+            .form-group input {
+                padding: 12px 14px;
+            }
+            
+            .quick-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            
+            .quick-stat-card {
+                padding: 12px;
+            }
+            
+            .quick-stat-value {
+                font-size: 16px;
+            }
+            
+            .quick-stat-label {
+                font-size: 10px;
+            }
+            
+            .profile-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .profile-name {
+                font-size: 18px;
+            }
+            
+            .profile-body {
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 12px 18px;
+                font-size: 13px;
             }
         }
     </style>
@@ -754,6 +957,10 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
             <span>Easy Travel</span>
             <span class="admin-badge">ADMIN</span>
         </a>
+        
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         
         <nav class="navbar">
             <ul>
@@ -1091,6 +1298,28 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                 setTimeout(() => alert.remove(), 500);
             });
         }, 5000);
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navbar = document.querySelector('.navbar');
+            const toggle = document.querySelector('.mobile-toggle i');
+            navbar.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbar = document.querySelector('.navbar');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (navbar.classList.contains('active')) {
+                    navbar.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
+            });
+        });
     </script>
 </body>
 </html>

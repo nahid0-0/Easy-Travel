@@ -11,6 +11,13 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'customer') {
     exit;
 }
 
+// Check for flash messages
+$flashMessage = null;
+if (isset($_SESSION['flash_message'])) {
+    $flashMessage = $_SESSION['flash_message'];
+    unset($_SESSION['flash_message']);
+}
+
 // Security: Decode the tour ID (supports both encoded and plain ID for backwards compatibility)
 $tourIdentifier = $_GET['tour'] ?? $_GET['id'] ?? null;
 
@@ -19,9 +26,27 @@ if (!$tourIdentifier) {
     exit;
 }
 
+// URL-decode the identifier first (handles %3D etc.)
+$tourIdentifier = rawurldecode($tourIdentifier);
+
+// Helper function for URL-safe base64 decode
+function base64url_decode($data) {
+    return base64_decode(strtr($data, '-_', '+/') . str_repeat('=', 3 - (3 + strlen($data)) % 4));
+}
+
 // Try to decode if it's base64 encoded, otherwise use as plain ID
 $tourId = null;
-if (preg_match('/^[a-zA-Z0-9+\/=]+$/', $tourIdentifier) && strlen($tourIdentifier) > 5) {
+
+// First try URL-safe base64 (no = padding, uses - and _ instead of + and /)
+if (preg_match('/^[a-zA-Z0-9_-]+$/', $tourIdentifier) && strlen($tourIdentifier) > 5) {
+    $decoded = base64url_decode($tourIdentifier);
+    if ($decoded !== false && preg_match('/^tour_(\d+)_et$/', $decoded, $matches)) {
+        $tourId = intval($matches[1]);
+    }
+}
+
+// Then try standard base64 (with = padding)
+if ($tourId === null && preg_match('/^[a-zA-Z0-9+\/=]+$/', $tourIdentifier) && strlen($tourIdentifier) > 5) {
     $decoded = base64_decode($tourIdentifier, true);
     if ($decoded !== false && preg_match('/^tour_(\d+)_et$/', $decoded, $matches)) {
         $tourId = intval($matches[1]);
@@ -38,11 +63,14 @@ if ($tourId <= 0) {
     exit;
 }
 
-// Database configuration
-$host = 'localhost';
-$dbname = 'easy_travel';
-$username = 'root';
-$password = '';
+// Load configuration
+require_once __DIR__ . '/../config.local.php';
+
+// Database configuration from config file
+$host = DB_HOST;
+$dbname = DB_NAME;
+$username = DB_USER;
+$password = DB_PASS;
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
@@ -58,8 +86,13 @@ try {
         exit;
     }
     
-    // Generate encoded ID for secure URLs
-    $encodedTourId = base64_encode("tour_{$tourId}_et");
+    // Helper function for URL-safe base64 encode
+    function base64url_encode($data) {
+        return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+    }
+    
+    // Generate encoded ID for secure URLs (URL-safe)
+    $encodedTourId = base64url_encode("tour_{$tourId}_et");
     
     // Get user info
     $userId = $_SESSION['user']['id'];
@@ -963,6 +996,228 @@ function timeAgo($datetime) {
                 padding: 6px 12px;
             }
         }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary-color);
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        /* Comprehensive Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            header img {
+                height: 35px;
+            }
+
+            .navbar {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--card-bg);
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                display: none;
+                z-index: 999;
+            }
+
+            .navbar.active {
+                display: block;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .navbar li {
+                width: 100%;
+            }
+
+            .navbar li a {
+                display: block;
+                padding: 15px 20px;
+                border-bottom: 1px solid #eee;
+                font-size: 16px;
+            }
+
+            .navbar li:last-child a {
+                border-bottom: none;
+            }
+
+            .user-menu {
+                gap: 10px;
+            }
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .tour-hero {
+                height: 300px;
+            }
+
+            .hero-overlay {
+                padding: 20px 15px;
+            }
+
+            .hero-title {
+                font-size: 22px;
+                line-height: 1.3;
+            }
+
+            .back-link {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .hero-meta {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .meta-badge {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .content-grid {
+                gap: 20px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .booking-card {
+                padding: 20px 15px;
+            }
+
+            .price-amount {
+                font-size: 28px;
+            }
+
+            .book-now-btn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card {
+                padding: 15px;
+            }
+
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10px;
+                padding: 20px 15px;
+                max-height: 90vh;
+            }
+
+            .star-rating {
+                gap: 8px;
+            }
+
+            .star-rating label {
+                font-size: 28px;
+            }
+
+            footer {
+                padding: 20px 15px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            footer a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 18px;
+            }
+
+            .tour-hero {
+                height: 250px;
+            }
+
+            .price-amount {
+                font-size: 24px;
+            }
+
+            .feature-list li {
+                font-size: 13px;
+                padding: 8px 0;
+            }
+
+            .modal-content {
+                padding: 15px 10px;
+            }
+
+            textarea {
+                font-size: 16px; /* Prevent iOS zoom */
+            }
+
+            input, select {
+                font-size: 16px; /* Prevent iOS zoom */
+            }
+        }
     </style>
 </head>
 <body>
@@ -971,6 +1226,9 @@ function timeAgo($datetime) {
         <a href="home.php">
             <img src="../images/logo photo .png" alt="Easy Travel">
         </a>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="navbar">
             <ul>
                 <li><a href="home.php">Dashboard</a></li>
@@ -1023,6 +1281,61 @@ function timeAgo($datetime) {
             </div>
         </div>
     </section>
+
+    <!-- Flash Message -->
+    <?php if ($flashMessage): ?>
+    <div class="flash-message flash-<?php echo $flashMessage['type']; ?>" id="flashMessage">
+        <i class="fas fa-<?php echo $flashMessage['type'] === 'success' ? 'check-circle' : 'exclamation-circle'; ?>"></i>
+        <span><?php echo htmlspecialchars($flashMessage['message']); ?></span>
+        <button onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+    <style>
+        .flash-message {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            animation: slideDown 0.3s ease;
+            max-width: 90%;
+        }
+        .flash-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        .flash-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        .flash-message button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.7;
+            margin-left: 10px;
+        }
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+    </style>
+    <script>
+        // Auto-hide flash message after 5 seconds
+        setTimeout(() => {
+            const flash = document.getElementById('flashMessage');
+            if (flash) flash.style.display = 'none';
+        }, 5000);
+    </script>
+    <?php endif; ?>
 
     <!-- Main Content -->
     <main class="main-container">
@@ -1342,6 +1655,28 @@ function timeAgo($datetime) {
     </footer>
 
     <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navbar = document.querySelector('.navbar');
+            const toggle = document.querySelector('.mobile-toggle i');
+            navbar.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbar = document.querySelector('.navbar');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (navbar.classList.contains('active')) {
+                    navbar.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
+            });
+        });
+
         // Book tour with encoded ID
         function bookTour() {
             window.location.href = 'book-tour.php?tour=<?php echo $encodedTourId; ?>';
@@ -1414,7 +1749,7 @@ function timeAgo($datetime) {
             alert('Tour saved to your favorites!');
         }
 
-        // Form validation
+        // Form validation only (form submits normally via POST)
         document.getElementById('reviewForm')?.addEventListener('submit', function(e) {
             const rating = document.querySelector('input[name="rating"]:checked');
             const review = document.getElementById('reviewText').value.trim();
@@ -1430,6 +1765,11 @@ function timeAgo($datetime) {
                 alert('Please write a review with at least 10 characters');
                 return;
             }
+
+            // Show loading state (form will submit normally)
+            const submitBtn = this.querySelector('.submit-review-btn');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            submitBtn.disabled = true;
         });
     </script>
     

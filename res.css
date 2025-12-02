@@ -1498,3 +1498,178 @@ header {
     color: #e74c3c;
     margin-right: 10px;
 }
+
+/* ============================================
+   ADDITIONAL MOBILE RESPONSIVE STYLES
+   ============================================ */
+
+/* Ensure all images are responsive */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobile Menu Toggle */
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #212832;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.mobile-toggle:hover {
+    background: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    /* Show mobile toggle */
+    .mobile-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Mobile navigation */
+    .navbar {
+        display: none;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        z-index: 1000;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+    
+    .navbar.active {
+        display: block !important;
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .navbar li {
+        display: block;
+    }
+    
+    .navbar li a {
+        display: block;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+    
+    .navbar li a:hover {
+        background: rgba(223, 105, 81, 0.1);
+    }
+    
+    /* Header Mobile */
+    header {
+        padding: 10px 15px !important;
+        flex-wrap: wrap;
+    }
+    
+    header img {
+        width: 100px;
+        height: auto;
+    }
+    
+    /* Hero Section Mobile */
+    .left-container,
+    .right-container {
+        width: 100% !important;
+    }
+    
+    .left-content {
+        text-align: center;
+        margin: 0;
+        padding: 0 10px;
+    }
+    
+    .left-content h1 {
+        font-size: 1.8rem !important;
+    }
+    
+    /* Cards Mobile */
+    .services-card {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 15px 0;
+    }
+    
+    .destination-card {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    /* Contact Mobile */
+    .contact-container {
+        padding: 25px 20px;
+        margin: 0 15px;
+    }
+    
+    .form-text {
+        flex-direction: column;
+    }
+    
+    /* Footer Mobile */
+    .footer {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+    
+    .footer-col {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    header img {
+        width: 80px;
+    }
+    
+    .left-content h1 {
+        font-size: 1.5rem !important;
+    }
+    
+    .card {
+        padding: 20px 15px;
+    }
+    
+    .destination-card {
+        padding: 15px;
+    }
+    
+    .contact-container {
+        padding: 20px 15px;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+    .card:hover,
+    .destination-card:hover {
+        transform: none;
+    }
+}

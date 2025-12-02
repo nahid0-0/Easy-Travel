@@ -39,7 +39,7 @@
             background-color: var(--bg-light);
             line-height: 1.6;
             overflow-x: hidden;
-        }
+        }a
 
         img {
             max-width: 100%;
@@ -56,7 +56,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 20px 80px;
+            padding: 12px 80px;
             background: var(--white);
             position: fixed;
             top: 0;
@@ -68,24 +68,24 @@
         }
 
         header.scrolled {
-            padding: 15px 80px;
+            padding: 10px 80px;
             box-shadow: var(--shadow-md);
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .logo img {
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             object-fit: contain;
         }
 
         .logo span {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--secondary-color);
         }
@@ -170,6 +170,11 @@
             font-size: 1.5rem;
             color: var(--text-dark);
             cursor: pointer;
+        }
+        
+        /* Mobile Auth Buttons - Hidden on desktop */
+        .mobile-auth-buttons {
+            display: none;
         }
 
         /* Hero Section */
@@ -916,7 +921,7 @@
 
         @media (max-width: 768px) {
             header {
-                padding: 15px 20px;
+                padding: 10px 20px;
             }
 
             .navbar {
@@ -936,7 +941,45 @@
 
             .navbar ul {
                 flex-direction: column;
-                gap: 15px;
+                gap: 10px;
+            }
+            
+            .navbar ul li a {
+                display: block;
+                padding: 12px 15px;
+                border-radius: 8px;
+            }
+            
+            .navbar ul li a:hover {
+                background: rgba(223, 105, 81, 0.1);
+            }
+            
+            /* Mobile Auth Buttons - Show in mobile menu */
+            .mobile-auth-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 15px;
+                padding-top: 15px;
+                border-top: 1px solid #eee;
+            }
+            
+            .mobile-auth-buttons a {
+                display: block;
+                padding: 12px 20px;
+                text-align: center;
+                border-radius: 8px;
+                font-weight: 600;
+            }
+            
+            .mobile-auth-buttons .btn-login-mobile {
+                background: #f5f5f5;
+                color: var(--text-dark);
+            }
+            
+            .mobile-auth-buttons .btn-signup-mobile {
+                background: var(--primary-color);
+                color: white;
             }
 
             .nav-buttons {
@@ -948,11 +991,11 @@
             }
 
             .hero {
-                padding: 120px 20px 60px;
+                padding: 100px 20px 60px;
             }
 
             .hero-content h1 {
-                font-size: 2.5rem;
+                font-size: 2rem;
             }
 
             .hero-stats {
@@ -965,7 +1008,7 @@
             }
 
             .section-header h2 {
-                font-size: 2rem;
+                font-size: 1.8rem;
             }
 
             .services-grid {
@@ -1050,6 +1093,11 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+            <!-- Mobile Auth Buttons (visible only on mobile) -->
+            <div class="mobile-auth-buttons">
+                <a href="role-selection-login.html" class="btn-login-mobile">Login</a>
+                <a href="role-selection-signup.html" class="btn-signup-mobile">Sign Up</a>
+            </div>
         </nav>
         <div class="nav-buttons">
             <a href="role-selection-login.html" class="btn-login">Login</a>
@@ -1070,7 +1118,7 @@
             <h1>Travel, Enjoy and Live a <span>New</span> and Full Life</h1>
             <p>Discover amazing places at exclusive deals. Explore the world with Easy Travel and create unforgettable memories that last a lifetime.</p>
             <div class="hero-buttons">
-                <a href="booking.html" class="btn-primary">
+                <a href="role-selection-login.html" class="btn-primary">
                     Book Now <i class="fas fa-arrow-right"></i>
                 </a>
                 <a href="destination.php" class="btn-secondary">
@@ -1105,28 +1153,28 @@
             <p>Everything you need for a perfect travel experience, all in one place</p>
         </div>
         <div class="services-grid">
-            <a href="calculated-weather.html" class="service-card">
+            <a href="role-selection-login.html" class="service-card">
                 <div class="service-icon">
                     <img src="images/calculated weather.png" alt="Weather">
                 </div>
                 <h4>Calculated Weather</h4>
                 <p>Get accurate weather forecasts for your travel destinations.</p>
             </a>
-            <a href="flights.html" class="service-card">
+            <a href="role-selection-login.html" class="service-card">
                 <div class="service-icon">
                     <img src="images/flights.png" alt="Flights">
                 </div>
                 <h4>Best Flights</h4>
                 <p>Find the best flight deals for your next adventure.</p>
             </a>
-            <a href="localevents.html" class="service-card">
+            <a href="role-selection-login.html" class="service-card">
                 <div class="service-icon">
                     <img src="images/local event.png" alt="Events">
                 </div>
                 <h4>Local Events</h4>
                 <p>Discover exciting local events at your destination.</p>
             </a>
-            <a href="customization.html" class="service-card">
+            <a href="role-selection-login.html" class="service-card">
                 <div class="service-icon">
                     <img src="images/customization.png" alt="Customization">
                 </div>

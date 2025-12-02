@@ -5,11 +5,14 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'customer') {
     exit;
 }
 
-// Database configuration
-$host = 'localhost';
-$dbname = 'easy_travel';
-$username = 'root';
-$password = '';
+// Load configuration
+require_once __DIR__ . '/../config.local.php';
+
+// Database configuration from config file
+$host = DB_HOST;
+$dbname = DB_NAME;
+$username = DB_USER;
+$password = DB_PASS;
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
@@ -702,6 +705,147 @@ try {
             color: var(--accent-color);
             text-decoration: none;
         }
+        
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 25px;
+            }
+            
+            .welcome-icon {
+                display: none;
+            }
+            
+            .tours-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+            
+            header img {
+                height: 35px;
+            }
+            
+            .navbar {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                z-index: 999;
+            }
+            
+            .navbar.active {
+                display: block;
+            }
+            
+            .navbar ul {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .navbar li a {
+                display: block;
+                padding: 12px 15px;
+                border-radius: 8px;
+            }
+            
+            .navbar li.user-menu {
+                margin-top: 10px;
+                padding-top: 15px;
+                border-top: 1px solid #eee;
+                border-left: none;
+                padding-left: 0;
+                margin-left: 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .welcome-banner {
+                margin: 15px;
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+            
+            .welcome-text h2 {
+                font-size: 22px;
+            }
+            
+            .tours-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .search-container {
+                margin: 0 15px 25px;
+            }
+            
+            .section-title {
+                margin: 30px 0 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 20px;
+            }
+            
+            .services-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-menu {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                display: none;
+                box-shadow: none;
+                border: 1px solid #eee;
+                margin-top: 10px;
+            }
+            
+            .dropdown-menu.show {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .welcome-text h2 {
+                font-size: 20px;
+            }
+            
+            .tour-card-content {
+                padding: 15px;
+            }
+        }
     </style>
 </head>
 
@@ -709,7 +853,7 @@ try {
     <!-- Header -->
     <header>
         <img src="../images/logo photo .png" alt="Easy Travel Logo">
-        <nav class="navbar">
+        <nav class="navbar" id="navbar">
             <ul>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="#tours">Tours</a></li>
@@ -731,6 +875,9 @@ try {
                 </li>
             </ul>
         </nav>
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
     </header>
 
     <!-- Featured Tours Section -->
@@ -960,6 +1107,24 @@ try {
 
     <script src="controllers/customerController.js"></script>
     <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navbar = document.getElementById('navbar');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function() {
+                navbar.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (navbar.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
         function toggleDropdown() {
             const dropdown = document.getElementById('userDropdown');
             dropdown.classList.toggle('show');

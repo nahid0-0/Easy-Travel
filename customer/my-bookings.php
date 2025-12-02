@@ -547,6 +547,41 @@ $filter = $_GET['filter'] ?? 'all';
             .nav-link { padding: 8px 12px; }
             .nav-link span { display: none; }
             
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 65px;
+                left: 0;
+                right: 0;
+                background: var(--card);
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                display: none;
+                flex-direction: column;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-link {
+                padding: 15px 20px;
+                border-bottom: 1px solid var(--border);
+                font-size: 16px;
+            }
+
+            .nav-link span {
+                display: inline;
+            }
+
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+            
             .page-header {
                 flex-direction: column;
                 gap: 16px;
@@ -564,11 +599,45 @@ $filter = $_GET['filter'] ?? 'all';
                 justify-content: center;
             }
         }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        @media (max-width: 480px) {
+            .page-title h1 {
+                font-size: 20px;
+            }
+
+            .booking-content h3 {
+                font-size: 16px;
+            }
+
+            .filter-tab {
+                font-size: 13px;
+                padding: 10px 14px;
+            }
+
+            input, select {
+                font-size: 16px; /* Prevent iOS zoom */
+            }
+        }
     </style>
 </head>
 <body>
     <header class="header">
         <img src="../images/logo photo .png" alt="Easy Travel">
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="nav-links">
             <a href="home.php" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
             <a href="my-bookings.php" class="nav-link active"><i class="fas fa-ticket-alt"></i> <span>Bookings</span></a>
@@ -777,6 +846,30 @@ $filter = $_GET['filter'] ?? 'all';
             </div>
         <?php endif; ?>
     </main>
+    
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.nav-links');
+            const toggle = document.querySelector('.mobile-toggle i');
+            nav.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const nav = document.querySelector('.nav-links');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
+            });
+        });
+    </script>
     
     <?php include 'chatbot-widget.php'; ?>
 </body>

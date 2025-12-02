@@ -5,6 +5,9 @@
  * Part of MVC Architecture
  */
 
+// Load configuration
+require_once __DIR__ . '/../../config.local.php';
+
 class AdminBookingModel {
     private $pdo;
     
@@ -16,10 +19,10 @@ class AdminBookingModel {
      * Establish database connection
      */
     private function connect() {
-        $host = 'localhost';
-        $dbname = 'easy_travel';
-        $username = 'root';
-        $password = '';
+        $host = DB_HOST;
+        $dbname = DB_NAME;
+        $username = DB_USER;
+        $password = DB_PASS;
         
         try {
             $this->pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);

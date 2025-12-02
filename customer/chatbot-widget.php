@@ -301,17 +301,8 @@
 </div>
 
 <script>
-    // Determine the correct API URL based on current location
-    const CHATBOT_API_URL = (function() {
-        const path = window.location.pathname;
-        if (path.includes('/customer/views/')) {
-            return '../chatbot-api.php';
-        } else if (path.includes('/customer/')) {
-            return 'chatbot-api.php';
-        } else {
-            return 'customer/chatbot-api.php';
-        }
-    })();
+    // Use Vercel API for chatbot (InfinityFree blocks external API calls)
+    const CHATBOT_API_URL = 'https://vercel-chatbot-sigma-ruddy.vercel.app/api/chat';
     
     let conversationHistory = [];
     let displayedMessages = [];

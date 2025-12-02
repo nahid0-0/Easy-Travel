@@ -3,75 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Contact Us - TravelNow</title>
+  <title>Contact Us - Easy Travel</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background: url('images/main.jpg') no-repeat center center/cover;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
       min-height: 100vh;
-      padding: 60px 20px;
+      padding: 20px;
+    }
+
+    .back-link {
+      align-self: flex-start;
+      margin-bottom: 20px;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      padding: 10px 20px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 30px;
+      transition: all 0.3s;
+    }
+    
+    .back-link:hover {
+      background: rgba(0,0,0,0.5);
     }
 
     .contact-container {
       background-color: rgba(255, 255, 255, 0.95);
       padding: 40px;
-      border-radius: 12px;
-      max-width: 600px;
+      border-radius: 20px;
+      max-width: 550px;
       width: 100%;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
     }
 
     .contact-container h2 {
       text-align: center;
+      margin-bottom: 10px;
+      color: #181e4b;
+      font-size: 1.8rem;
+    }
+    
+    .contact-container .subtitle {
+      text-align: center;
+      color: #5e6282;
       margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
       color: #333;
+      font-size: 0.9rem;
     }
 
     .contact-container input,
     .contact-container textarea {
       width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      padding: 14px 16px;
+      border: 2px solid #e1e5e9;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-sizing: border-box;
+    }
+    
+    .contact-container input:focus,
+    .contact-container textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .contact-container textarea {
+      resize: vertical;
+      min-height: 120px;
     }
 
     .contact-container button {
       width: 100%;
-      padding: 12px;
-      background-color: #28a745;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
       color: white;
       border: none;
-      border-radius: 6px;
+      border-radius: 12px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
     .contact-container button:hover {
-      background-color: #1e7e34;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
     }
 
     @media screen and (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+      
       .contact-container {
-        padding: 20px;
+        padding: 25px 20px;
+        border-radius: 16px;
+      }
+      
+      .contact-container h2 {
+        font-size: 1.5rem;
+      }
+      
+      .contact-container input,
+      .contact-container textarea {
+        padding: 12px 14px;
+        font-size: 16px; /* Prevents zoom on iOS */
+      }
+      
+      .back-link {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    @media screen and (max-width: 400px) {
+      .contact-container {
+        padding: 20px 15px;
+      }
+      
+      .contact-container h2 {
+        font-size: 1.3rem;
       }
     }
   </style>
 </head>
 <body>
+  <a href="index.html" class="back-link">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+  
   <div class="contact-container">
-    <h2>Contact Us</h2>
+    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+    <p class="subtitle">We'd love to hear from you. Send us a message!</p>
     <form>
-      <input type="text" placeholder="Your Name" required />
-      <input type="email" placeholder="Your Email" required />
-      <input type="text" placeholder="Subject" required />
-      <textarea rows="5" placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
+      <div class="form-group">
+        <label for="name">Your Name *</label>
+        <input type="text" id="name" placeholder="Enter your full name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject *</label>
+        <input type="text" id="subject" placeholder="What is this about?" required />
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message *</label>
+        <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </div>
+      <button type="submit">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
     </form>
   </div>
 </body>

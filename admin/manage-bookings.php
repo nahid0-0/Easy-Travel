@@ -584,8 +584,75 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                 width: 100%;
             }
             
+            .mobile-toggle {
+                display: block;
+            }
+
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            header img {
+                height: 35px;
+            }
+
             .admin-nav {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
                 display: none;
+                flex-direction: column;
+                gap: 0;
+                z-index: 999;
+            }
+
+            .admin-nav.active {
+                display: flex;
+            }
+
+            .admin-nav .nav-link {
+                padding: 15px 20px;
+                border-bottom: 1px solid #eee;
+                font-size: 16px;
+            }
+
+            .admin-nav .nav-link:last-child {
+                border-bottom: none;
+            }
+
+            main {
+                padding: 20px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 20px;
+            }
+        }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            input, select {
+                font-size: 16px; /* Prevent iOS zoom */
             }
         }
     </style>
@@ -595,6 +662,9 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
         <a href="home.php">
             <img src="../images/logo photo .png" alt="Easy Travel">
         </a>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="admin-nav">
             <a href="home.php" class="nav-link">
                 <i class="fas fa-home"></i> Dashboard
@@ -985,6 +1055,28 @@ $adminName = $_SESSION['user']['name'] ?? 'Admin';
                     alert.remove();
                 }, 300);
             }, 5000);
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.admin-nav');
+            const toggle = document.querySelector('.mobile-toggle i');
+            nav.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.admin-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                const nav = document.querySelector('.admin-nav');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
+            });
         });
     </script>
 </body>

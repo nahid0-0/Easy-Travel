@@ -10,6 +10,11 @@ if (!isset($viewData)) {
     die('Direct access not permitted');
 }
 
+// Helper function for URL-safe base64 encode
+function base64url_encode($data) {
+    return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+}
+
 $user = $viewData['user'];
 $tours = $viewData['tours'];
 $featuredTours = $viewData['featuredTours'];
@@ -731,8 +736,114 @@ $currentFilters = $viewData['currentFilters'];
                 align-items: flex-start;
             }
 
-            .navbar ul {
+            .mobile-toggle {
+                display: block;
+            }
+
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            header img {
+                height: 35px;
+            }
+
+            .navbar {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--card-bg);
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
                 display: none;
+                z-index: 999;
+            }
+
+            .navbar.active {
+                display: block;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .navbar li {
+                width: 100%;
+            }
+
+            .navbar li a {
+                display: block;
+                padding: 15px 20px;
+                border-bottom: 1px solid #eee;
+                font-size: 16px;
+            }
+
+            .navbar li:last-child a {
+                border-bottom: none;
+            }
+
+            .user-menu {
+                gap: 10px;
+            }
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .page-header {
+                padding: 40px 15px;
+            }
+
+            .page-header p {
+                font-size: 14px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .filters-section {
+                margin-bottom: 20px;
+            }
+
+            .tour-card {
+                margin-bottom: 15px;
+            }
+
+            .alert {
+                margin-bottom: 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary-color);
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .tour-content h3 {
+                font-size: 16px;
+            }
+
+            input, select {
+                font-size: 16px; /* Prevent iOS zoom */
             }
         }
     </style>
@@ -743,6 +854,9 @@ $currentFilters = $viewData['currentFilters'];
         <a href="home.php">
             <img src="../images/logo photo .png" alt="Easy Travel">
         </a>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="navbar">
             <ul>
                 <li><a href="home.php">Dashboard</a></li>
@@ -836,7 +950,7 @@ $currentFilters = $viewData['currentFilters'];
             <h2 class="section-title"><i class="fas fa-star"></i> Featured Destinations</h2>
             <div class="tours-grid">
                 <?php foreach ($featuredTours as $tour): ?>
-                    <?php include __DIR__ . '/views/partials/tour-card.php'; ?>
+                    <?php include __DIR__ . '/partials/tour-card.php'; ?>
                 <?php endforeach; ?>
             </div>
         </section>
@@ -898,10 +1012,10 @@ $currentFilters = $viewData['currentFilters'];
                                         <span>/person</span>
                                     </div>
                                     <div class="tour-actions">
-                                        <a href="tour-details.php?tour=<?php echo base64_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-view">
+                                        <a href="tour-details.php?tour=<?php echo base64url_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-view">
                                             <i class="fas fa-eye"></i> View
                                         </a>
-                                        <a href="book-tour.php?tour=<?php echo base64_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-book">
+                                        <a href="book-tour.php?tour=<?php echo base64url_encode('tour_' . $tour['id'] . '_et'); ?>" class="btn-book">
                                             <i class="fas fa-bookmark"></i> Book
                                         </a>
                                         <button type="button" class="btn-review" onclick="openReviewModal(<?php echo $tour['id']; ?>, '<?php echo htmlspecialchars(addslashes($tour['title'])); ?>')">
@@ -1026,6 +1140,28 @@ $currentFilters = $viewData['currentFilters'];
                     alert.remove();
                 }, 300);
             }, 5000);
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navbar = document.querySelector('.navbar');
+            const toggle = document.querySelector('.mobile-toggle i');
+            navbar.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbar = document.querySelector('.navbar');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (navbar.classList.contains('active')) {
+                    navbar.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
+            });
         });
     </script>
     

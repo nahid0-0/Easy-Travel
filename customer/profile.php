@@ -10,11 +10,14 @@ if (!isset($_SESSION['user']) || $_SESSION['role'] !== 'customer') {
     exit;
 }
 
-// Database connection
-$host = 'localhost';
-$dbname = 'easy_travel';
-$username = 'root';
-$password = '';
+// Load configuration
+require_once __DIR__ . '/../config.local.php';
+
+// Database connection from config file
+$host = DB_HOST;
+$dbname = DB_NAME;
+$username = DB_USER;
+$password = DB_PASS;
 
 $success = null;
 $error = null;
@@ -27,14 +30,14 @@ try {
     
     // Handle profile update
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
-        // Update users table
-        $userSql = "UPDATE users SET first_name = ?, last_name = ?, phone = ? WHERE id = ?";
-        $pdo->prepare($userSql)->execute([
-            $_POST['first_name'],
-            $_POST['last_name'],
-            $_POST['phone'],
-            $userId
-        ]);
+        // Update users table - use 'name' column (combine first and last name)
+        $fullName = trim($_POST['first_name'] . ' ' . $_POST['last_name']);
+        try {
+            $userSql = "UPDATE users SET name = ? WHERE id = ?";
+            $pdo->prepare($userSql)->execute([$fullName, $userId]);
+        } catch (PDOException $e) {
+            // Ignore if column doesn't exist
+        }
         
         // Check if customer_profiles exists
         $checkStmt = $pdo->prepare("SELECT id FROM customer_profiles WHERE user_id = ?");
@@ -72,8 +75,7 @@ try {
         ]);
         
         // Update session
-        $_SESSION['user']['first_name'] = $_POST['first_name'];
-        $_SESSION['user']['last_name'] = $_POST['last_name'];
+        $_SESSION['user']['name'] = $fullName;
         
         $success = "Profile updated successfully!";
     }
@@ -104,7 +106,9 @@ try {
     $error = "Database error: " . $e->getMessage();
 }
 
-$initials = strtoupper(substr($profile['first_name'] ?? 'U', 0, 1) . substr($profile['last_name'] ?? '', 0, 1));
+// Generate initials from name
+$nameParts = explode(' ', $profile['name'] ?? 'User');
+$initials = strtoupper(substr($nameParts[0] ?? 'U', 0, 1) . substr($nameParts[1] ?? '', 0, 1));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -132,6 +136,11 @@ $initials = strtoupper(substr($profile['first_name'] ?? 'U', 0, 1) . substr($pro
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
         
         body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -528,14 +537,174 @@ $initials = strtoupper(substr($profile['first_name'] ?? 'U', 0, 1) . substr($pro
             .nav-links { gap: 4px; }
             .nav-link { padding: 8px 12px; font-size: 13px; }
             .nav-link span { display: none; }
-            .tabs { overflow-x: auto; }
+            .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
             .tab { white-space: nowrap; padding: 14px 16px; font-size: 13px; }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 65px;
+                left: 0;
+                right: 0;
+                background: var(--card);
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                display: none;
+                flex-direction: column;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-link {
+                padding: 15px 20px;
+                border-bottom: 1px solid var(--border);
+                font-size: 16px;
+            }
+
+            .nav-link span {
+                display: inline;
+            }
+
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+            
+            .main-container {
+                margin-top: 80px;
+                padding: 0 15px;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .sidebar {
+                gap: 15px;
+            }
+            
+            .stats-card {
+                padding: 15px;
+            }
+            
+            .stats-card h3 {
+                font-size: 14px;
+            }
+        }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        @media (max-width: 480px) {
+            .avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 24px;
+            }
+
+            .profile-card h2 {
+                font-size: 18px;
+            }
+
+            input, select, textarea {
+                font-size: 16px; /* Prevent iOS zoom */
+            }
+            
+            .main-container {
+                padding: 0 10px;
+                margin-top: 75px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .tabs {
+                padding: 0;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .tab {
+                padding: 12px 14px;
+                font-size: 12px;
+            }
+            
+            .tab i {
+                display: none;
+            }
+            
+            .form-grid {
+                gap: 12px;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 12px;
+            }
+            
+            .profile-card {
+                padding: 20px 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            
+            .stat-item {
+                padding: 12px;
+            }
+            
+            .stat-value {
+                font-size: 20px;
+            }
+            
+            .stat-value.small {
+                font-size: 14px;
+            }
+            
+            .quick-links a {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+            
+            .btn {
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-group .btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
     <header class="header">
         <img src="../images/logo photo .png" alt="Easy Travel">
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="nav-links">
             <a href="home.php" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
             <a href="my-bookings.php" class="nav-link"><i class="fas fa-ticket-alt"></i> <span>Bookings</span></a>
@@ -548,7 +717,7 @@ $initials = strtoupper(substr($profile['first_name'] ?? 'U', 0, 1) . substr($pro
         <aside class="sidebar">
             <div class="profile-card">
                 <div class="avatar"><?php echo $initials; ?></div>
-                <h2><?php echo htmlspecialchars(($profile['first_name'] ?? '') . ' ' . ($profile['last_name'] ?? '')); ?></h2>
+                <h2><?php echo htmlspecialchars($profile['name'] ?? 'User'); ?></h2>
                 <p class="email"><?php echo htmlspecialchars($profile['email'] ?? ''); ?></p>
                 <div class="member-badge">
                     <i class="fas fa-crown"></i>
@@ -620,15 +789,20 @@ $initials = strtoupper(substr($profile['first_name'] ?? 'U', 0, 1) . substr($pro
                     <div class="tab-content active" id="tab-personal">
                         <div class="card-body">
                             <div class="form-grid">
+                                <?php 
+                                $nameParts = explode(' ', $profile['name'] ?? '', 2);
+                                $firstName = $nameParts[0] ?? '';
+                                $lastName = $nameParts[1] ?? '';
+                                ?>
                                 <div class="form-group">
                                     <label class="form-label">First Name</label>
                                     <input type="text" name="first_name" class="form-input" 
-                                           value="<?php echo htmlspecialchars($profile['first_name'] ?? ''); ?>" required>
+                                           value="<?php echo htmlspecialchars($firstName); ?>" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Last Name</label>
                                     <input type="text" name="last_name" class="form-input" 
-                                           value="<?php echo htmlspecialchars($profile['last_name'] ?? ''); ?>">
+                                           value="<?php echo htmlspecialchars($lastName); ?>">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Email Address</label>
@@ -791,6 +965,28 @@ $initials = strtoupper(substr($profile['first_name'] ?? 'U', 0, 1) . substr($pro
                 
                 tab.classList.add('active');
                 document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.nav-links');
+            const toggle = document.querySelector('.mobile-toggle i');
+            nav.classList.toggle('active');
+            toggle.classList.toggle('fa-bars');
+            toggle.classList.toggle('fa-times');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const nav = document.querySelector('.nav-links');
+                const toggle = document.querySelector('.mobile-toggle i');
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    toggle.classList.add('fa-bars');
+                    toggle.classList.remove('fa-times');
+                }
             });
         });
     </script>

@@ -1,0 +1,8 @@
+{
+  "name": "easytravel-chatbot-api",
+  "version": "1.0.0",
+  "description": "Chatbot API for Easy Travel website",
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}
